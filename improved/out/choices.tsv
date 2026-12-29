@@ -1,0 +1,6 @@
+choice	value	meaning	where
+crosswalk	C0	direct match on the 7-character SOC code	paper p.2 eq.1 and SM S3.1 eq.12: no crosswalk described
+suppression	S0	suppressed cell (**) left out	not stated in the paper
+size	total	all-occupations row 00-0000	Figure 1B axis 'City Job Count'
+whole_areas	amsa	BLS estimates for the 11 whole areas (aMSA file)	Materials and Methods: 380 metropolitan areas
+puerto_rico	keep	8 Puerto Rico areas kept (380 cities)	Materials and Methods: 380 areas; the posted file lists Puerto Rico areas

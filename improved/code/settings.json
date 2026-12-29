@@ -1,0 +1,117 @@
+{
+  "files": {
+    "bls_zip": "bls/oesm14ma.zip",
+    "frey_osborne_pdf": "frey_osborne/frey_osborne_2013.pdf",
+    "posted": "posted/data.js"
+  },
+  "choices": {
+    "crosswalk": {
+      "value": "C0",
+      "options": {
+        "C0": "direct match on the 7-character SOC code",
+        "C1": "direct, else mean of the same broad group (6 characters), else of the same minor group (5 characters)"
+      },
+      "where": "paper p.2 eq.1 and SM S3.1 eq.12: no crosswalk described"
+    },
+    "suppression": {
+      "value": "S0",
+      "options": {
+        "S0": "suppressed cell (**) left out",
+        "S1": "suppressed cells share the major group's unexplained remainder equally"
+      },
+      "where": "not stated in the paper"
+    },
+    "size": {
+      "value": "total",
+      "options": {
+        "total": "all-occupations row 00-0000",
+        "sum_detailed": "sum of shown detailed cells",
+        "matched": "employment of the occupations scored (denominator of eq. 5); a form found after the miss, diagnostic only"
+      },
+      "where": "Figure 1B axis 'City Job Count'"
+    },
+    "whole_areas": {
+      "value": "amsa",
+      "options": {
+        "amsa": "BLS estimates for the 11 whole areas (aMSA file)",
+        "sum_divisions": "sum of the divisions' detailed cells"
+      },
+      "where": "Materials and Methods: 380 metropolitan areas"
+    },
+    "puerto_rico": {
+      "value": "keep",
+      "options": {
+        "keep": "8 Puerto Rico areas kept (380 cities)",
+        "drop": "left out (372)"
+      },
+      "where": "Materials and Methods: 380 areas; the posted file lists Puerto Rico areas"
+    }
+  },
+  "divisions": {
+    "_note": "Whole area code -> its division codes, OMB 2009 delineation used by OES in 2014. Our own table (public geography).",
+    "31100": [
+      "31084",
+      "42044"
+    ],
+    "41860": [
+      "36084",
+      "41884"
+    ],
+    "47900": [
+      "47894",
+      "13644"
+    ],
+    "33100": [
+      "22744",
+      "33124",
+      "48424"
+    ],
+    "16980": [
+      "16974",
+      "29404",
+      "23844"
+    ],
+    "71650": [
+      "71654",
+      "72104",
+      "73104",
+      "73604",
+      "74204",
+      "74804",
+      "76524",
+      "78254",
+      "75404"
+    ],
+    "19820": [
+      "19804",
+      "47644"
+    ],
+    "35620": [
+      "35004",
+      "20764",
+      "35084",
+      "35644"
+    ],
+    "37980": [
+      "37964",
+      "15804",
+      "48864"
+    ],
+    "19100": [
+      "19124",
+      "23104"
+    ],
+    "42660": [
+      "42644",
+      "45104"
+    ]
+  },
+  "plant": {
+    "P1_unweighted": false,
+    "P2_natural_log": false,
+    "P3_drop_one_division": false,
+    "P4_unmatched_as_zero": false,
+    "P5_crosswalk_five_digits": false,
+    "P6_divisions_counted_twice": false
+  }
+}

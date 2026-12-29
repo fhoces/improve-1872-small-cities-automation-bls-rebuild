@@ -1,0 +1,24 @@
+ours: slope -3.4707 (se 0.2786), Pearson r -0.5395, R2 0.2911, cities 380, impact 50.78 to 73.14
+divisions of 31100: whole-area total 5541000, sum of divisions 5540990 -> passed
+divisions of 41860: whole-area total 2112800, sum of divisions 2112810 -> passed
+divisions of 47900: whole-area total 2944560, sum of divisions 2944560 -> passed
+divisions of 33100: whole-area total 2350300, sum of divisions 2350290 -> passed
+divisions of 16980: whole-area total 4411860, sum of divisions 4411860 -> passed
+divisions of 71650: whole-area total 2587770, sum of divisions 2587760 -> passed
+divisions of 19820: whole-area total 1861300, sum of divisions 1861300 -> passed
+divisions of 35620: whole-area total 8615710, sum of divisions 8615700 -> passed
+divisions of 37980: whole-area total 2706840, sum of divisions 2706840 -> passed
+divisions of 19100: whole-area total 3168590, sum of divisions 3168590 -> passed
+divisions of 42660: whole-area total 1761920, sum of divisions 1761930 -> passed
+areas whose shown detailed employment exceeds the all-occupations total beyond rounding: 0 of 380 -> passed
+posted file: 380 cities; matched to ours by exact name: 380
+correlation of our impact with the posted one: 0.9999
+mean gap (posted minus ours), percentage points: 0.0318
+mean absolute gap: 0.0362; largest absolute gap: 0.6832
+cities whose posted employment equals our all-occupations total: 0 of 380
+MAIN slope -3.4707 (se 0.2786) against -3.215 (Figure 1B) and -3.2 (text): 4% band False, rounds to -3.2 False -> MISS
+side Pearson r -0.5395 against -0.53 -> miss (band True, rounds False)
+side R2 0.2911 against 0.28 -> miss (band True, rounds False)
+side cities 380 against 380 -> passed
+side impact range 50.78 to 73.14 percent against one half to three quarters -> passed
+AFTER THE MISS (form chosen after the miss, D1): slope -3.2239 match; Pearson r -0.5309 match; R2 0.2819 match; cities 380 -> every printed main number met

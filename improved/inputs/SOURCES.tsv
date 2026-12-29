@@ -1,0 +1,4 @@
+file	address	date	sha256	note
+bls/oesm14ma.zip	https://www.bls.gov/oes/special.requests/oesm14ma.zip	2026-12-29	600f7064b993c72d73a39952179902dfe7440dc6354d62f29adcad2960565da7	downloaded in a browser by the project lead (bls.gov refuses scripts), 29 December 2026
+frey_osborne/frey_osborne_2013.pdf	https://www.oxfordmartin.ox.ac.uk/downloads/academic/The_Future_of_Employment.pdf	2026-12-29	1d0ef561ebef9ececda63403a40860aa172be953fe2b050d27de8987c9e852fc	working paper of 17 September 2013, appendix table of 702 probabilities; copy from the census project's work on three other studies (same hash)
+posted/data.js	https://nuitrcs.github.io/kellogg_insight_city_automation/scripts/data/data.js	2026-12-29	7956ec90f2a241fbdff4c4d04e3e49556ea0dab4414d0ef57d53026075b5edfe	the authors' posted city results (56,675 bytes, fetched once by script); side check only, not for a public repository

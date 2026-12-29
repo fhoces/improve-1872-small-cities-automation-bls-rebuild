@@ -1,0 +1,95 @@
+Frozen note, study 1872: Frank, Sun, Cebrian, Youn and Rahwan, "Small cities face greater impact from automation",
+Journal of the Royal Society Interface 15 (2018), https://doi.org/10.1098/rsif.2017.0946 (arXiv 1705.05875 v2 read as text).
+Clock (command date, pasted as it printed): Tue Dec 29 14:50:28 PST 2026
+Written before any city score was computed.
+
+WHAT HAD BEEN SEEN BEFORE THIS NOTE
+- The paper's printed numbers (below). The census project's earlier score of the study had fitted a line to the authors' posted
+  city scores as a check; that fitted number was NOT read by this builder, and the posted file has not been fetched yet.
+  The build is therefore not blind about the slope (the paper prints it), only about the posted city values.
+- The structure of the BLS file (columns, area list, suppression marks, which BLS codes match the Frey and Osborne codes and the
+  national employment share that matches directly: 90.3 percent of shown detailed employment over the 369 non-division areas).
+  No expected job impact of any area was computed.
+
+MAIN NUMBER AND ITS PLACE
+- Slope of expected job impact (percent) on log10 of city size: -3.215, printed in Figure 1B ("Slope = -3.215") and its caption;
+  the text on page 3 prints "Em proportional to -3.2 x log10(city size)". The published version, Figure 1b, prints the same slope
+  (as the census project's score of the study notes). 380 metropolitan areas, BLS 2014 (Materials and Methods).
+- Side numbers of the same paragraph: Pearson rho = -0.53 (p < 1e-28), R2 = 0.28; every city between one half and three quarters
+  (text page 2, Figure 1A); Figure 1B y axis spans 50 to 75 percent.
+- Not in reach and not built: the inset with the OECD (Arntz et al.) probabilities, slope -1.24.
+
+MATCH RULE (the census project's rule, in full)
+- Within 4 percent in levels and the same direction; AND, because the text prints the number with two digits (-3.2), it must
+  round to -3.2 at one decimal. Both conditions hold together. Band around the figure's -3.215: [-3.344, -3.086].
+  Rounding to -3.2: [-3.25, -3.15). Joint: -3.25 <= slope < -3.15 (the band is looser on both ends, so the rounding decides).
+  The four-digit -3.215 is printed with more than two digits: it sets the centre of the band and
+  is not itself a rounding test (a slope of -3.18 matches).
+- Side numbers: rho must lie in the 4 percent band of -0.53 and round to -0.53; R2 must round to 0.28 and lie within 4 percent.
+  A side number that misses while the slope matches keeps the level and is reported as a miss.
+
+INPUTS
+- BLS OES May 2014, metropolitan and nonmetropolitan area files, oesm14ma.zip (address and sha256 in inputs/SOURCES.tsv; browser
+  download by the project lead). Files used: MSA_M2014_dl.xlsx (403 areas: metropolitan areas, NECTAs and their divisions) and
+  aMSA_M2014_dl.xlsx (11 large areas that the MSA file splits into divisions, as whole areas). BOS file (nonmetropolitan) not used.
+- Frey and Osborne, "The Future of Employment", working paper of 17 September 2013, appendix table of 702 probabilities by SOC
+  code, read from the PDF at run time (oxfordmartin.ox.ac.uk; copy from the census project's work on three other studies, same sha256).
+  Scores of another paper, taken as input data.
+- Authors' posted city file (data.js of github.com/nuitrcs/kellogg_insight_city_automation), fetched once AFTER this note, used
+  only for a side check reported as summary numbers.
+
+CITY SET (380)
+- The 369 areas of the MSA file that are not divisions (name does not contain "Division"), including the 8 Puerto Rico areas,
+  plus the 11 whole areas of the aMSA file (Los Angeles, San Francisco, Washington, Miami, Chicago, Boston NECTA, Detroit,
+  New York, Philadelphia, Dallas, Seattle). 369 + 11 = 380, the paper's count. The 34 divisions are not cities.
+- The whole areas use BLS's own estimates for the whole area (aMSA file), not a sum of divisions.
+- Check: for each of the 11, the sum of its divisions' all-occupation totals equals the whole area's total within the rounding of
+  BLS (10 per division). The division-to-area table is ours (OMB 2009 delineation that OES used in 2014), in code/settings.json.
+
+WEIGHT
+- f_m(j) = TOT_EMP of detailed occupation j in area m (OCC_GROUP "detailed"). The share p_m(j) = f_m(j) / sum over the
+  occupations of the area that have both an employment number and a probability (eq. 5 and 12 of the paper).
+- Suppression marks: "**" (employment not released). Named choice S0: a suppressed cell is left out (no number). Same result as a
+  zero, since shares renormalise over the cells kept.
+
+CROSSWALK TO FREY AND OSBORNE (named choice C0)
+- Direct match on the 7-character code (OES 2014 SOC 2010 code = Frey and Osborne code). OES occupations without an identical
+  code are left out, and shares renormalise over the matched ones. Reason: the paper describes no crosswalk and says Frey and
+  Osborne gave a probability for each BLS job; a merge on the code is the plain reading.
+
+CITY SIZE
+- log10 of TOT_EMP of the "00-0000 All Occupations" row of the area ("City Job Count" axis of Figure 1B).
+
+REGRESSION
+- y = 100 x E_m (percentage points), x = log10(total employment); ordinary least squares with an intercept, one row per city,
+  no weights. Reported: slope, its usual OLS standard error, Pearson correlation, R2, number of cities, min and max of y.
+
+VARIANTS NAMED IN ADVANCE (diagnostics; the level rests on the primary)
+- V1 crosswalk C1: direct match; else mean Frey-Osborne probability of the codes in the same SOC broad group (first 6 characters,
+  e.g. 29-106 for 29-1062 -> 29-1060); else of the same minor group (first 5 characters, e.g. 29-11); else left out.
+- V2 suppression S1: suppressed cells of a major group share equally the major group's total minus the shown detailed cells
+  (floor at zero).
+- V3 city size = sum of shown detailed employment in place of the all-occupations total.
+- V4 the 11 whole areas built from the sum of their divisions' detailed cells in place of the aMSA rows.
+- V5 the 8 Puerto Rico areas left out (372 cities).
+
+TESTS THAT MUST FAIL (planted errors)
+- P1 unweighted mean of probabilities over the occupations of a city (no employment weight).
+- P2 natural log in place of log10 for city size.
+- P3 one division dropped from a whole area (the division-sum check and the city-count check must fail).
+- P4 shares over all detailed employment, unmatched occupations counted as zero probability.
+Tests on toy data check the weighted mean, the log base, the count 380 and the division sums.
+
+LEVEL
+- Under the census project's rules, scores of another paper averaged with public weights from raw BLS data: level 6 on a match,
+  5 on a miss. The level is set by the census project.
+
+Added after the note (dated): Tue Dec 29 14:51:14 PST 2026
+- The posted file was fetched (inputs/posted/data.js). Printing its first and last 300 bytes to learn its format showed the
+  values of three cities (Abilene, Aguadilla, Yuma): field "ai" is the Frey-Osborne impact as a share, "oai" the OECD one,
+  "e" employment. The file lists Puerto Rico areas, which agrees with the frozen city set. Nothing else was read from it.
+
+Added after the first run (dated): Tue Dec 29 14:54:39 PST 2026
+- The primary missed (slope -3.471). Diagnostics after the miss, marked as such in out/diagnostics.tsv: the posted
+  employment field is close to the employment of the occupations scored (the denominator of eq. 5), not to the all-occupations
+  total. D1 uses that as city size: a form chosen after the miss (a rule of the census project). The frozen primary is unchanged.
