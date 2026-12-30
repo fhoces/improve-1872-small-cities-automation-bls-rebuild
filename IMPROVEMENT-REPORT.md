@@ -5,8 +5,8 @@
 | Study | Small cities face greater impact from automation |
 | Authors | Morgan R. Frank, Lijun Sun, Manuel Cebrian, Hyejin Youn and Iyad Rahwan, 2018 |
 | Version used | Journal of the Royal Society Interface 15 (2018), https://doi.org/10.1098/rsif.2017.0946; read as arXiv 1705.05875 version 2, which prints the same slope |
-| Census score before | 4 of 7: the authors posted their results by city, with no code |
-| Census score after | To be set by the census project: 5 of 7 for the form fixed before the run (a miss), or 6 of 7 with the mark "form chosen after the miss" |
+| Census score before | 3 of 6: the authors posted their results by city, with no code |
+| Census score after | To be set by the census project: 4 of 6 for the form fixed before the run (a miss), or 5 of 6 with the mark "form chosen after the miss" |
 | Date | 29 December 2026 |
 | Done by | Claude Opus, under the census project's improvement protocol |
 | Cost | 5.04 dollars at API list prices: 2.55 for the searches, the code and its checks and 2.49 for the second check and this repository |
