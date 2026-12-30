@@ -30,3 +30,5 @@ Python 3.11 with pandas, numpy, openpyxl and PyMuPDF. From `improved/`, with the
     python3 test/test_chain.py      # tests on made-up files shaped like the BLS files
     python3 test/planted.py         # six planted errors, each must be caught
     python3 code/run_all.py inputs  # writes out/ (about 15 seconds)
+
+**30 December 2026.** The mark "form chosen after the miss" was dropped: under the census project's match rule since 29 December 2026 (within 10 percent of the printed number, same direction) the form fixed before the run matches on its own, and the level, 5 of 6, rests on it. The form found afterwards stays on record as a diagnostic. See the note of 30 December 2026 in the report.

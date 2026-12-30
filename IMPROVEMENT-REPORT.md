@@ -6,7 +6,7 @@
 | Authors | Morgan R. Frank, Lijun Sun, Manuel Cebrian, Hyejin Youn and Iyad Rahwan, 2018 |
 | Version used | Journal of the Royal Society Interface 15 (2018), https://doi.org/10.1098/rsif.2017.0946; read as arXiv 1705.05875 version 2, which prints the same slope |
 | Census score before | 3 of 6: the authors posted their results by city, with no code |
-| Census score after | To be set by the census project: 4 of 6 for the form fixed before the run (a miss), or 5 of 6 with the mark "form chosen after the miss" |
+| Census score after | 5 of 6: the form fixed before the run gives a slope of -3.47 against the printed -3.2, within 10 percent, the match rule since 29 December 2026 (note of 30 December 2026 below); a form chosen afterwards gives -3.224; marks "public raw employment and published probabilities by occupation" and "not blind about the slope" |
 | Date | 29 December 2026 |
 | Done by | Claude Opus, under the census project's improvement protocol |
 | Cost | 5.04 dollars at API list prices: 2.55 for the searches, the code and its checks and 2.49 for the second check and this repository |
@@ -52,3 +52,7 @@ Python 3.11 with pandas, numpy, openpyxl and PyMuPDF. From the folder `improved/
 
 ## 9. Files
 All in `improved/`: `code/` (chain.py, run_all.py, settings.json), `test/` (tests on made-up files, planted errors, the comparison with the printed numbers), `out/` (results, city scores, variants, diagnostics, checks, choices), `log/frozen.txt` (the note written before the first run, with dated additions), `inputs/SOURCES.tsv` (addresses and checksums of the inputs, which are not included), `README.md`.
+
+## Note of 30 December 2026: the mark "form chosen after the miss" dropped
+
+On 30 December 2026 the project lead dropped the mark "form chosen after the miss" for this study. Under the census project's match rule in force since 29 December 2026 (within 10 percent of the printed number, same direction; rules stated earlier in this file are those of their date) the form fixed before the run matches on its own: the slope is -3.47 against the printed -3.2, 8.4 percent steeper, and the correlation (-0.540 against -0.531) and the share explained (0.291 against 0.282) are also within 10 percent. The level rests on that form. The form with city size as the employment of the occupations that carry a probability (-3.224, every printed main number), chosen after the earlier miss, stays on record as a diagnostic. The level, 5 of 6, does not change.
